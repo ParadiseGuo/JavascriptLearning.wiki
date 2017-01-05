@@ -114,3 +114,4 @@ Javascript语言的特殊之处，就在于函数内部可以直接读取全局�
     　　alert(object.getNameFunc()());
 
 （完）
+转自：http://www.ruanyifeng.com/blog/2009/08/learning_javascript_closures.html
