@@ -34,3 +34,40 @@ let和const命令声明的变量，都只在当前块作用域有效。在块作
 ES6明确规定，如果区块中存在let和const命令，这个区块对这些命令声明的变量，从一开始就形成了封闭作用域。凡是在声明之前就使用这些变量，就会报错。
 
 总之，在代码块内，使用let命令声明变量之前，该变量都是不可用的。这在语法上，称为“暂时性死区”（temporal dead zone，简称 TDZ）。
+
+“暂时性死区”也意味着typeof不再是一个百分之百安全的操作。
+
+    typeof x; // ReferenceError
+    let x;
+上面代码中，变量x使用let命令声明，所以在声明之前，都属于x的“死区”，只要用到该变量就会报错。因此，typeof运行时就会抛出一个ReferenceError。
+作为比较，如果一个变量根本没有被声明，使用typeof反而不会报错。
+
+    typeof undeclared_variable // "undefined"
+    
+**不允许重复声明**
+
+let不允许在相同作用域内，重复声明同一个变量。
+
+    // 报错
+    function () {
+      let a = 10;
+      var a = 1;
+    }
+    
+    // 报错
+    function () {
+      let a = 10;
+      let a = 1;
+    }
+
+因此，不能在函数内部重新声明参数。
+
+    function func(arg) {
+      let arg; // 报错
+    }
+    
+    function func(arg) {
+      {
+        let arg; // 不报错
+      }
+    }
